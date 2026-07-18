@@ -1,0 +1,35 @@
+Anxios Night Club - Export & Usage Specs
+
+1) Files provided (paste above into .svg files)
+   - full_logo.svg  (vertical composition: symbol + ANXIOS + NIGHT CLUB)
+   - icon_symbol.svg (symbol-only, simplified for profile icons)
+
+2) Recommended exports for Instagram / TikTok
+   - Master PNG (square, high-res): 3000 x 3000 px, 300 DPI (use for thumbnails, video cover art)
+   - Social-ready PNG: 1080 x 1080 px (Instagram/TikTok profile image upload), keep central content within safe circle
+   - Small preview PNG: 400 x 400 px (fast-loading fallback)
+
+3) Profile safe area (circular crop)
+   - Keep 20% margin clear around symbol inside the square canvas to avoid cropping on circular avatars.
+   - Example: For 1080×1080, inner safe circle diameter = 1080 * 0.6 = 648 px centered.
+
+4) Color variants
+   - Default: Black (#000000) on white (#FFFFFF).
+   - Inversion: White on Black — create by inverting fills (fill="#FFFFFF") and setting background to #000000.
+   - Transparent: export with transparent background (for overlays). Use symbol-only icon for best clarity on differing backgrounds.
+
+5) Export instructions (Illustrator / Inkscape / CLI)
+   - Illustrator: open SVG → File > Export > Export As > PNG > set resolution & background (transparent or white).
+   - Inkscape CLI: inkex:
+     inkscape full_logo.svg --export-filename=full_logo_3000.png --export-width=3000 --export-height=4200 -o full_logo_3000.png
+   - ImageMagick (rasterize svg to png):
+     convert -density 300 full_logo.svg -resize 3000x4200 full_logo_3000.png
+
+6) Readability notes for social
+   - Use icon_symbol.svg for profile avatars (1080×1080). Simplified symbol avoids tiny splatters that blur at small sizes.
+   - Use full_logo.svg for banners, cover images, merch, and larger thumbnails.
+
+7) If you want:
+   - I can produce the exported PNG pack (3000×3000, 1080×1080, 400×400) and the inverted + transparent variants and provide them as downloadable attachments — tell me if you want that and I will generate and attach them.
+
+End of specs.
