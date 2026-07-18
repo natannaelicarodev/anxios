@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="2000" height="2000" viewBox="0 0 2000 2000" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+  <!-- Simplified, high-contrast symbol-only version for profile icons -->
+  <g transform="translate(1000,1000)">
+    <!-- Left shard -->
+    <path d="M-420,220 C-320,-20 -240,-180 -140,-320 C-80,-400 -20,-460 20,-520
+             C-10,-500 -50,-460 -90,-420 C-160,-350 -240,-200 -320,-40 C-360,40 -400,140 -420,220 Z"
+          fill="#000"/>
+    <!-- Right shard mirrored -->
+    <g transform="scale(-1,1)">
+      <use href="#dummy" />
+    </g>
+
+    <!-- The central spine -->
+    <path d="M-12,40 L12,40 L12,-420 L-12,-420 Z" fill="#000"/>
+    <!-- The lower X form integrated with the spine (simplified) -->
+    <path d="M-160,180 L-80,40 L-12,0 L80,40 L160,180 L120,220 L12,80 L-12,80 L-120,220 Z" fill="#000"/>
+  </g>
+</svg>
