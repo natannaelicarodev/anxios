@@ -21,11 +21,11 @@ jobs:
       - name: Render SVGs to PNGs
         run: |
           mkdir -p assets
-          # render transparent background PNGs
-          inkscape full_logo.svg --export-filename=assets/full_logo_3000_transparent.png --export-width=3000 --export-height=3000 --export-background-opacity=0
-          inkscape full_logo.svg --export-filename=assets/full_logo_1080_transparent.png --export-width=1080 --export-height=1080 --export-background-opacity=0
-          inkscape icon_symbol.svg --export-filename=assets/icon_1080_transparent.png --export-width=1080 --export-height=1080 --export-background-opacity=0
-          inkscape icon_symbol.svg --export-filename=assets/icon_400_transparent.png --export-width=400 --export-height=400 --export-background-opacity=0
+          # Render transparent PNGs from SVGs located in .github/workflows/
+          inkscape .github/workflows/full_logo.svg --export-filename=assets/full_logo_3000_transparent.png --export-width=3000 --export-height=3000 --export-background-opacity=0
+          inkscape .github/workflows/full_logo.svg --export-filename=assets/full_logo_1080_transparent.png --export-width=1080 --export-height=1080 --export-background-opacity=0
+          inkscape .github/workflows/icon_symbol.svg --export-filename=assets/icon_1080_transparent.png --export-width=1080 --export-height=1080 --export-background-opacity=0
+          inkscape .github/workflows/icon_symbol.svg --export-filename=assets/icon_400_transparent.png --export-width=400 --export-height=400 --export-background-opacity=0
 
           # create white-on-black for master using ImageMagick
           convert assets/full_logo_3000_transparent.png -background black -alpha remove -alpha off assets/full_logo_3000_white_on_black.png
