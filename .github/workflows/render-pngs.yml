@@ -1,0 +1,44 @@
+name: Render logo PNGs
+
+on:
+  push:
+    branches: [ "anxios-logo-assets" ]
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+          fetch-depth: 0
+
+      - name: Install dependencies
+        run: sudo apt-get update && sudo apt-get install -y inkscape librsvg2-bin imagemagick
+
+      - name: Render SVGs to PNGs
+        run: |
+          mkdir -p assets
+          # render transparent background PNGs
+          inkscape full_logo.svg --export-filename=assets/full_logo_3000_transparent.png --export-width=3000 --export-height=3000 --export-background-opacity=0
+          inkscape full_logo.svg --export-filename=assets/full_logo_1080_transparent.png --export-width=1080 --export-height=1080 --export-background-opacity=0
+          inkscape icon_symbol.svg --export-filename=assets/icon_1080_transparent.png --export-width=1080 --export-height=1080 --export-background-opacity=0
+          inkscape icon_symbol.svg --export-filename=assets/icon_400_transparent.png --export-width=400 --export-height=400 --export-background-opacity=0
+
+          # create white-on-black for master using ImageMagick
+          convert assets/full_logo_3000_transparent.png -background black -alpha remove -alpha off assets/full_logo_3000_white_on_black.png
+
+          # circular avatar (masked)
+          convert assets/icon_1080_transparent.png \
+            \( -size 1080x1080 xc:none -fill white -draw "circle 540,540 540,1" \) \
+            -alpha set -compose DstIn -composite assets/icon_1080_circular.png
+
+      - name: Commit and push generated PNGs
+        run: |
+          git config user.name "GitHub Actions"
+          git config user.email "actions@github.com"
+          git add assets/* || true
+          git commit -m "Add generated PNG logo assets" || echo "No changes to commit"
+          git push origin HEAD:anxios-logo-assets
